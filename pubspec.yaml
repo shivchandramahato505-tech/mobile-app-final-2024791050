@@ -1,0 +1,24 @@
+# Flutter package name; use lowercase letters and underscores.
+name: taste_bud
+description: A simple recipe app made with Flutter.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Runtime packages used for API requests and saved favorites.
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+
+# These are development tools from the Flutter starter project.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
