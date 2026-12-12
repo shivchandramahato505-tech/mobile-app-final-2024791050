@@ -90,7 +90,12 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
     if (_hasSearched && _meals.isEmpty) {
-      return const Center(child: Text('No meals found'));
+      return Center(
+        child: Text(
+          'No meals found for "$_lastQuery"',
+          textAlign: TextAlign.center,
+        ),
+      );
     }
 
     if (!_hasSearched) {
