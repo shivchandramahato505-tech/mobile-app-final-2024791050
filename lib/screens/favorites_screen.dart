@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/favorites_storage.dart';
+import '../widgets/error_with_retry.dart';
 import '../widgets/meal_card.dart';
 import 'meal_detail_screen.dart';
 
@@ -74,22 +75,9 @@ class FavoritesScreenState extends State<FavoritesScreen> {
     }
 
     if (_errorMessage != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(_errorMessage!, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: refresh,
-                icon: const Icon(Icons.refresh),
-                label: const Text('Retry'),
-              ),
-            ],
-          ),
-        ),
+      return ErrorWithRetry(
+        message: _errorMessage!,
+        onRetry: refresh,
       );
     }
 

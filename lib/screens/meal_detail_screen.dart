@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/favorites_storage.dart';
 import '../services/meal_api.dart';
+import '../widgets/error_with_retry.dart';
 
 // Loads the full recipe and lets the user add or remove it from favorites.
 class MealDetailScreen extends StatefulWidget {
@@ -160,7 +161,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _errorMessage != null
-              ? _ErrorWithRetry(message: _errorMessage!, onRetry: _loadMeal)
+              ? ErrorWithRetry(message: _errorMessage!, onRetry: _loadMeal)
               : _buildMealDetails(meal),
     );
   }
@@ -209,34 +210,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           const SizedBox(height: 8),
           Text(instructions),
         ],
-      ),
-    );
-  }
-}
-
-class _ErrorWithRetry extends StatelessWidget {
-  const _ErrorWithRetry({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            ElevatedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
-            ),
-          ],
-        ),
       ),
     );
   }

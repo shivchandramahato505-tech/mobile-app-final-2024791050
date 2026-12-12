@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../widgets/error_with_retry.dart';
 import 'meal_detail_screen.dart';
 import 'meal_list_screen.dart';
 
@@ -99,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (_errorMessage != null) {
-      return _ErrorWithRetry(
+      return ErrorWithRetry(
         message: _errorMessage!,
         onRetry: _loadCategories,
       );
@@ -219,35 +220,6 @@ class _CategoryCard extends StatelessWidget {
       color: colorScheme.secondaryContainer,
       alignment: Alignment.center,
       child: Icon(Icons.restaurant, size: 44, color: colorScheme.primary),
-    );
-  }
-}
-
-// Used for readable network errors with a button to repeat the request.
-class _ErrorWithRetry extends StatelessWidget {
-  const _ErrorWithRetry({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            ElevatedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
