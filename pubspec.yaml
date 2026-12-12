@@ -22,3 +22,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # The student photo shown in the About dialog.
+  assets:
+    - assets/images/about_photo.jpg

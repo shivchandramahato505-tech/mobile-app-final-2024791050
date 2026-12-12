@@ -151,11 +151,11 @@ class _TasteBudHomeState extends State<TasteBudHome> {
               children: [
                 ClipOval(
                   child: Image.asset(
-                    'assets/profile.jpg',
+                    'assets/images/about_photo.jpg',
                     width: 100,
                     height: 100,
                     fit: BoxFit.cover,
-                    // Shows a person icon until the student photo is added.
+                    // Shows a person icon if the photo cannot be loaded.
                     errorBuilder: (
                       BuildContext context,
                       Object error,
@@ -176,9 +176,9 @@ class _TasteBudHomeState extends State<TasteBudHome> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text('Your Name'),
+                const Text('Mahato Shiv Chandra'),
                 const SizedBox(height: 4),
-                const Text('Student ID'),
+                const Text('Student ID: 2024791050'),
               ],
             ),
           ),
