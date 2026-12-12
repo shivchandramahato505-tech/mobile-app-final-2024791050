@@ -1,30 +1,52 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:taste_bud/main.dart';
+import 'package:taste_bud/models/meal.dart';
+import 'package:taste_bud/services/favorites_storage.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  // Use empty in-memory storage for every test.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('App shows three tabs and the About dialog', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const TasteBudApp());
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('Favorites'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pump();
+    expect(find.text('Student ID: 2024791050'), findsOneWidget);
+  });
+
+  test('Meal.fromJson keeps only non-empty ingredients', () {
+    final Meal meal = Meal.fromJson({
+      'idMeal': '1',
+      'strMeal': 'Test meal',
+      'strIngredient1': 'soy sauce',
+      'strMeasure1': '3/4 cup',
+      'strIngredient2': '',
+      'strMeasure2': '',
+      'strIngredient3': null,
+    });
+
+    expect(meal.ingredients, ['3/4 cup soy sauce']);
+  });
+
+  test('Favorites can be added and removed', () async {
+    final FavoritesStorage storage = FavoritesStorage();
+    final Meal meal = Meal.fromJson({'idMeal': '1', 'strMeal': 'Test meal'});
+
+    await storage.addFavorite(meal);
+    expect(await storage.isFavorite('1'), isTrue);
+
+    await storage.removeFavorite('1');
+    expect(await storage.getFavorites(), isEmpty);
   });
 }
