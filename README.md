@@ -2,10 +2,10 @@
 
 ## Student information
 
-- **Name:** Your Mahato Shiv Chandra 
+- **Name:** Mahato Shiv Chandra
 - **Student ID:** 2024791050
 - **App name:** Taste Bud
-- **Flutter version:** Run `flutter --version` and write the version here.
+- **Flutter version:** Flutter 3.41.6 • channel stable • https://github.com/flutter/flutter.git
 
 ## About the app
 
@@ -23,41 +23,26 @@ Favorite recipes are saved on the device with `shared_preferences`.
 The Android app needs the `INTERNET` permission to contact TheMealDB. The
 permission is declared in `android/app/src/main/AndroidManifest.xml`.
 
-## About dialog photo
-
-Put your photo at `assets/profile.jpg`, then add these lines under the existing
-`flutter:` section in `pubspec.yaml`:
-
-```yaml
-flutter:
-  uses-material-design: true
-  assets:
-    - assets/profile.jpg
-```
-
-Keep the indentation exactly as shown. Run `flutter pub get`, then stop and
-restart the app so Flutter bundles the new image.
-
 ## Screenshots
-
-Save screenshots in a `screenshots` folder and replace these placeholders:
 
 ### Home
 
-![Home screen](screenshots/home.png)
+![Home screen](assets/screenshots/home.png)
 
-### Meal details
+### Search
 
-![Meal detail screen](screenshots/meal-detail.png)
+![Search screen](assets/screenshots/search.png)
+
+### Recipe details
+
+![Recipe detail screen](assets/screenshots/recipe_detail.png)
 
 ### Favorites
 
-![Favorites screen](screenshots/favorites.png)
+![Favorites screen](assets/screenshots/favorites.png)
 
-## Extensions I would like to add
+## Optional extensions implemented
 
-- [ ] Random meal button
-- [ ] Filter recipes by area or ingredient
-- [ ] Open a recipe video when a YouTube link exists
-- [ ] Add a light and dark theme switch
-- [ ] Add a shopping list based on recipe ingredients
+- **Random meal:** a button on the Home screen opens a random recipe.
+- **Dark mode:** a switch in the app bar changes the theme, and the choice is
+  saved on the device.
