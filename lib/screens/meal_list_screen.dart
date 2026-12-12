@@ -68,8 +68,18 @@ class _MealListScreenState extends State<MealListScreen> {
     );
   }
 
+  // This screen is pushed on top of the tabs, so it needs its own Scaffold.
+  // The AppBar shows the category name and a back button.
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.category.strCategory)),
+      body: _buildBody(),
+    );
+  }
+
+  // Choose what to show: loading, error, empty message, or the meal list.
+  Widget _buildBody() {
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
