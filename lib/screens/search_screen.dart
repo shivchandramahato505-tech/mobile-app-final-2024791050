@@ -35,7 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
       setState(() {
         _meals = [];
         _hasSearched = false;
-        _errorMessage = 'Enter a meal name to search.';
+        _errorMessage = null;
       });
       return;
     }
@@ -94,7 +94,7 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
     if (!_hasSearched) {
-      return const Center(child: Text('Search for a meal by name.'));
+      return const Center(child: Text('Enter a meal name to search.'));
     }
 
     return ListView.builder(
