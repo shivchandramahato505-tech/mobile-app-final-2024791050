@@ -47,3 +47,14 @@ permission is declared in `android/app/src/main/AndroidManifest.xml`.
 - **Dark mode:** a switch in the app bar changes the theme, and the choice is
   saved on the device.
 - **Pull-to-refresh:** pull down on the Home grid or a meal list to load it again.
+
+## AI assistance
+
+I used Claude (an AI tool) for help in some places:
+
+- Fixing the meal list screen and completing the About dialog
+- Moving the error message and Retry button into a shared widget
+- Improving the search messages and adding pull-to-refresh
+- Writing the tests and editing this README
+
+The commits Claude helped with are labeled in the commit history.
