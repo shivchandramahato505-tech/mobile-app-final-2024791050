@@ -96,13 +96,18 @@ class _MealListScreenState extends State<MealListScreen> {
       return const Center(child: Text('No meals found in this category.'));
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(8),
-      itemCount: _meals.length,
-      itemBuilder: (BuildContext context, int index) {
-        final Meal meal = _meals[index];
-        return MealCard(meal: meal, onTap: () => _openMeal(meal));
-      },
+    return RefreshIndicator(
+      onRefresh: _loadMeals,
+      child: ListView.builder(
+        // Allows pulling down even when the list is short.
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(8),
+        itemCount: _meals.length,
+        itemBuilder: (BuildContext context, int index) {
+          final Meal meal = _meals[index];
+          return MealCard(meal: meal, onTap: () => _openMeal(meal));
+        },
+      ),
     );
   }
 }

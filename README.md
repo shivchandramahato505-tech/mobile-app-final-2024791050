@@ -46,3 +46,4 @@ permission is declared in `android/app/src/main/AndroidManifest.xml`.
 - **Random meal:** a button on the Home screen opens a random recipe.
 - **Dark mode:** a switch in the app bar changes the theme, and the choice is
   saved on the device.
+- **Pull-to-refresh:** pull down on the Home grid or a meal list to load it again.

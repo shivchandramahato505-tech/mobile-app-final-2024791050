@@ -132,30 +132,35 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: _categories.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.82,
+          child: RefreshIndicator(
+            onRefresh: _loadCategories,
+            child: GridView.builder(
+              // Allows pulling down even when the list is short.
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(12),
+              itemCount: _categories.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.82,
+              ),
+              itemBuilder: (BuildContext context, int index) {
+                final Category category = _categories[index];
+                return _CategoryCard(
+                  category: category,
+                  onTap: () {
+                    Navigator.push<void>(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) =>
+                            MealListScreen(category: category),
+                      ),
+                    );
+                  },
+                );
+              },
             ),
-            itemBuilder: (BuildContext context, int index) {
-              final Category category = _categories[index];
-              return _CategoryCard(
-                category: category,
-                onTap: () {
-                  Navigator.push<void>(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext context) =>
-                          MealListScreen(category: category),
-                    ),
-                  );
-                },
-              );
-            },
           ),
         ),
       ],
