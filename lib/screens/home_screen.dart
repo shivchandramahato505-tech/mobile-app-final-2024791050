@@ -7,7 +7,7 @@ import '../widgets/error_with_retry.dart';
 import 'meal_detail_screen.dart';
 import 'meal_list_screen.dart';
 
-// Loads categories and displays them as a two-column grid.
+// Loads categories and displays them as a four-column grid.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -137,13 +137,14 @@ class _HomeScreenState extends State<HomeScreen> {
             child: GridView.builder(
               // Allows pulling down even when the list is short.
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(8),
               itemCount: _categories.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.82,
+                crossAxisCount: 4,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                // Narrow tiles: room for a square image plus the name below.
+                childAspectRatio: 0.72,
               ),
               itemBuilder: (BuildContext context, int index) {
                 final Category category = _categories[index];
@@ -168,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// A category tile is separate from MealCard because it uses a large grid image.
+// A category tile is separate from MealCard because it uses a grid image.
 class _CategoryCard extends StatelessWidget {
   const _CategoryCard({required this.category, required this.onTap});
 
@@ -202,7 +203,7 @@ class _CategoryCard extends StatelessWidget {
           children: [
             Expanded(child: image),
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: Text(
                 category.strCategory.isEmpty
                     ? 'Unnamed category'
@@ -210,7 +211,10 @@ class _CategoryCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -224,7 +228,7 @@ class _CategoryCard extends StatelessWidget {
     return Container(
       color: colorScheme.secondaryContainer,
       alignment: Alignment.center,
-      child: Icon(Icons.restaurant, size: 44, color: colorScheme.primary),
+      child: Icon(Icons.restaurant, size: 28, color: colorScheme.primary),
     );
   }
 }
